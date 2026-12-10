@@ -54,7 +54,6 @@ body{margin:0;background:#fff;overflow-x:hidden;overscroll-behavior-y:none}
 <a class="nav-link" href="/">Home</a>
 <a class="nav-link active" href="/people">People</a>
 <a class="nav-link" href="/house">House</a>
-<a class="nav-link" href="/future">Future</a>
 <a class="nav-link" href="sms:+19258869041">Contact</a>
 <a class="apply-pill" href="https://docs.google.com/forms/d/e/1FAIpQLSdrfGH5jGOf2llhQDCDcNOfNPTflyy2U-9KcLf6RoJwIA5qqg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Apply now<span class="arr">→</span></a>
 </nav>
@@ -106,29 +105,28 @@ class Component extends DCLogic {
 
   groups = [
     {
-      label: "Cohort 02 — 2026–27",
+      label: "01",
       desc: null,
       labelClass: "group-label",
       people: [
-        { name: "Leon Khoshnevis", photo: "./assets/headshots/Leon.png", description: "Founder of Playa House", href: null },
         { name: "Joaquin Del Pego", photo: "./assets/headshots/Joaquinn.png", description: "Highschool valedictorian, 2026 UCSB NVC 1st place winner, and founder of Legaltime AI — changing the way law firms work.", href: "legaltime.ai" },
-        { name: "Kay Aryamehr", photo: "./assets/headshots/Kay.png", description: "Datathon 1st place winner with experience in MEMS and photonic processing; founder of Amniotide, building foundation models for proteins and RNA.", href: "https://amniotide.info/" },
         { name: "Evan McCall", photo: "./assets/headshots/evan.avif", description: "2025 UCSB NVC 1st place winner and founder of Razemath, an AI-powered tutoring platform.", href: "https://www.razemath.com/" },
-        { name: "Preston Brown", photo: "./assets/headshots/preston.png", description: "Built dev tools for 5+ years; founder of Peko, an end-to-end app review tool.", href: "https://www.linkedin.com/in/preston-brown-581926353/" },
-        { name: "Avi Shah", photo: "./assets/headshots/avi.png", description: "Founding GTM at Ventrix Labs: secured $400K in funding and closed the company's first enterprise deals. Now building AI for elderly care.", href: null },
-        { name: "Ritvik Sharma", photo: "./assets/headshots/ritvik.png", description: "Built real-time disaster-detection AI for satellites at an AWS-backed space startup (featured in GeekWire), and now builds AI and hardware that help older adults live on their own.", href: null },
         { name: "Tobias Von Koch", photo: "./assets/headshots/tobias.avif", description: "", href: null },
         { name: "Sebastian Vaughan", photo: "./assets/headshots/sebastian.avif", description: "Founder of Bidoff, AI for construction estimators, already run on live bid packages from working contractors. Previously closed $300K+ in sales.", href: null },
-        { name: "Viktor Minchev", photo: "./assets/headshots/Viktor.png", description: "Lead developer at Stanford Snyder Lab, Hack MIT 1st place winner, and previous founder of Jevi, a realtor CRM startup.", href: null },
+        { name: "Kautilya P", photo: "./assets/headshots/Nag.png", description: "Previously founded a recruiting-tech startup; now building autonomous workers for cafes.", href: null },
+        { name: "Arthur Garzon", photo: "./assets/headshots/Arthur.png", description: "Built 30+ drones and demoed to the Pentagon; EF-backed founder of Narion, building aerial manipulation drones.", href: "https://www.narion.tech/" },
       ],
     },
     {
-      label: "Alumni 01",
+      label: "02",
       desc: null,
       labelClass: "group-label",
       people: [
-        { name: "Kautilya P", photo: "./assets/headshots/Nag.png", description: "Previously founded a recruiting-tech startup; now building autonomous workers for cafes.", href: null },
-        { name: "Arthur Garzon", photo: "./assets/headshots/Arthur.png", description: "Built 30+ drones and demoed to the Pentagon; EF-backed founder of Narion, building aerial manipulation drones.", href: "https://www.narion.tech/" },
+        { name: "Kay Aryamehr", photo: "./assets/headshots/Kay.png", description: "Datathon 1st place winner with experience in MEMS and photonic processing; founder of Amniotide, building foundation models for proteins and RNA.", href: "https://amniotide.info/" },
+        { name: "Preston Brown", photo: "./assets/headshots/preston.png", description: "Built dev tools for 5+ years; founder of Peko, an end-to-end app review tool.", href: "https://www.linkedin.com/in/preston-brown-581926353/" },
+        { name: "Avi Shah", photo: "./assets/headshots/avi.png", description: "Founding GTM at Ventrix Labs: secured $400K in funding and closed the company's first enterprise deals. Now building AI for elderly care.", href: null },
+        { name: "Ritvik Sharma", photo: "./assets/headshots/ritvik.png", description: "Built real-time disaster-detection AI for satellites at an AWS-backed space startup (featured in GeekWire), and now builds AI and hardware that help older adults live on their own.", href: null },
+        { name: "Viktor Minchev", photo: "./assets/headshots/Viktor.png", description: "Lead developer at Stanford Snyder Lab, Hack MIT 1st place winner, and previous founder of Jevi, a realtor CRM startup.", href: null },
       ],
     },
     {
@@ -136,6 +134,7 @@ class Component extends DCLogic {
       desc: "People who have been an integral part of our network.",
       labelClass: "group-label",
       people: [
+        { name: "Leon Khoshnevis", photo: "./assets/headshots/Leon.png", description: "Founder of Playa House", href: null },
         { name: "Hursh Shah", photo: "./assets/headshots/Hursh.png", description: "Founder of Edviro (YC)", href: "https://www.linkedin.com/in/hursh-shah/?skipRedirect=true" },
         { name: "Tanuj Siripurapu", photo: "./assets/headshots/Tanuj.png", description: "Founder of Edviro (YC)", href: "https://www.linkedin.com/in/tanuj-siripurapu/?skipRedirect=true" },
         { name: "Bryan Hong", photo: null, description: "Co-founder of Cardinal Square (YC F26)", href: "https://cardinalsquare.com/" },
