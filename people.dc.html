@@ -27,6 +27,8 @@ body{margin:0;background:#fff;overflow-x:hidden;overscroll-behavior-y:none}
 .group-photo-frame{aspect-ratio:1;overflow:hidden}
 .group-photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
 .people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 4px}
+.collab-links{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.collab-link{font-family:'Newsreader',Georgia,serif;font-size:18px;color:#161616;text-decoration:underline;text-underline-offset:4px}
 .flip-card{perspective:1000px;aspect-ratio:1;margin:-1px 0 0 -1px}
 .flip-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.15,.2,1);transform-style:preserve-3d}
 .flip-card:hover .flip-inner,.flip-card:focus-within .flip-inner{transform:rotateY(180deg)}
@@ -60,13 +62,14 @@ body{margin:0;background:#fff;overflow-x:hidden;overscroll-behavior-y:none}
 </header>
 <div class="page"><div class="wrap">
 
-<h2 class="sec">People</h2>
+<h2 class="sec">Cohort</h2>
 
 <sc-for list="{{ groups }}" as="group">
 <p class="{{ group.labelClass }}">{{ group.label }}</p>
 <sc-if value="{{ group.desc }}"><p class="group-desc">{{ group.desc }}</p></sc-if>
 <div class="people-grid">
 <sc-for list="{{ group.people }}" as="person">
+<sc-if value="{{ person.photo }}">
 <div class="flip-card">
 <div class="flip-inner">
 <div class="flip-face flip-front">
@@ -79,6 +82,12 @@ body{margin:0;background:#fff;overflow-x:hidden;overscroll-behavior-y:none}
 </div>
 </div>
 </div>
+</sc-if>
+</sc-for>
+</div>
+<div class="collab-links">
+<sc-for list="{{ group.people }}" as="person">
+<sc-if value="{{ person.nameLink }}"><a class="collab-link" href="{{ person.href }}" target="_blank" rel="noopener noreferrer">{{ person.name }}</a></sc-if>
 </sc-for>
 </div>
 <hr class="rule">
@@ -105,6 +114,18 @@ class Component extends DCLogic {
 
   groups = [
     {
+      label: "02",
+      desc: null,
+      labelClass: "group-label",
+      people: [
+        { name: "Kay Aryamehr", photo: "./assets/headshots/Kay.png", description: "Datathon 1st place winner with experience in MEMS and photonic processing; founder of Amniotide, building foundation models for proteins and RNA.", href: "https://amniotide.info/" },
+        { name: "Preston Brown", photo: "./assets/headshots/preston.png", description: "Built dev tools for 5+ years; founder of Peko, an end-to-end app review tool.", href: "https://www.linkedin.com/in/preston-brown-581926353/" },
+        { name: "Avi Shah", photo: "./assets/headshots/avi.png", description: "Founding GTM at Ventrix Labs: secured $400K in funding and closed the company's first enterprise deals. Now building AI for elderly care.", href: null },
+        { name: "Ritvik Sharma", photo: "./assets/headshots/ritvik.png", description: "Built real-time disaster-detection AI for satellites at an AWS-backed space startup (featured in GeekWire), and now builds AI and hardware that help older adults live on their own.", href: null },
+        { name: "Viktor Minchev", photo: "./assets/headshots/Viktor.png", description: "Lead developer at Stanford Snyder Lab, Hack MIT 1st place winner, and previous founder of Jevi, a realtor CRM startup.", href: null },
+      ],
+    },
+    {
       label: "01",
       desc: null,
       labelClass: "group-label",
@@ -118,18 +139,6 @@ class Component extends DCLogic {
       ],
     },
     {
-      label: "02",
-      desc: null,
-      labelClass: "group-label",
-      people: [
-        { name: "Kay Aryamehr", photo: "./assets/headshots/Kay.png", description: "Datathon 1st place winner with experience in MEMS and photonic processing; founder of Amniotide, building foundation models for proteins and RNA.", href: "https://amniotide.info/" },
-        { name: "Preston Brown", photo: "./assets/headshots/preston.png", description: "Built dev tools for 5+ years; founder of Peko, an end-to-end app review tool.", href: "https://www.linkedin.com/in/preston-brown-581926353/" },
-        { name: "Avi Shah", photo: "./assets/headshots/avi.png", description: "Founding GTM at Ventrix Labs: secured $400K in funding and closed the company's first enterprise deals. Now building AI for elderly care.", href: null },
-        { name: "Ritvik Sharma", photo: "./assets/headshots/ritvik.png", description: "Built real-time disaster-detection AI for satellites at an AWS-backed space startup (featured in GeekWire), and now builds AI and hardware that help older adults live on their own.", href: null },
-        { name: "Viktor Minchev", photo: "./assets/headshots/Viktor.png", description: "Lead developer at Stanford Snyder Lab, Hack MIT 1st place winner, and previous founder of Jevi, a realtor CRM startup.", href: null },
-      ],
-    },
-    {
       label: "Collaborators",
       desc: "People who have been an integral part of our network.",
       labelClass: "group-label",
@@ -137,7 +146,7 @@ class Component extends DCLogic {
         { name: "Leon Khoshnevis", photo: "./assets/headshots/Leon.png", description: "Founder of Playa House", href: null },
         { name: "Hursh Shah", photo: "./assets/headshots/Hursh.png", description: "Founder of Edviro (YC)", href: "https://www.linkedin.com/in/hursh-shah/?skipRedirect=true" },
         { name: "Tanuj Siripurapu", photo: "./assets/headshots/Tanuj.png", description: "Founder of Edviro (YC)", href: "https://www.linkedin.com/in/tanuj-siripurapu/?skipRedirect=true" },
-        { name: "Bryan Hong", photo: null, description: "Co-founder of Cardinal Square (YC F26)", href: "https://cardinalsquare.com/" },
+        { name: "Bryan Hong", photo: null, description: "Co-founder of Cardinal Square (YC F26)", href: "https://www.linkedin.com/in/zixihong/" },
         { name: "Nader Khalil", photo: null, description: "Founder of Brev · NVIDIA director", href: "https://www.linkedin.com/in/naderlikeladder/" },
         { name: "Ryan Mcentush", photo: null, description: "A16Z Partner (American Dynamism)", href: "https://www.linkedin.com/in/ryanmcentush/" },
         { name: "Mike Rosengarten", photo: null, description: "Co-founder of Opengov · GP Builders VC", href: "https://www.linkedin.com/in/michaelrosengarten/" },
@@ -160,6 +169,7 @@ class Component extends DCLogic {
       ).map(person => ({
         ...person,
         href: this.normalizeUrl(person.href),
+        nameLink: !person.photo && !!person.href,
         backDesc: person.description || person.name,
       })),
     }));
